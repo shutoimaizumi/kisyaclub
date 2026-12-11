@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4d3a">
+<title>汽車倶楽部のご案内</title>
+<meta name="claude:search" content="汽車倶楽部の営業日・営業時間、アクセス、公式サイトとSNSへのリンクをまとめた案内ページ。鉄道模型ショップ、ミニ鉄道、ジオラマ館の情報をカード形式で表示します。深緑と金色の鉄道風デザインで、スマホ表示とダークモードに対応しています。">
+
+<style>
+  :root {
+    --bg:#f4efe6; --paper:#fffdf8; --ink:#2a2420; --sub:#7a6e63;
+    --green:#1f4d3a; --gold:#c8963e; --red:#a8322d; --line:#e4dac8;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.75;
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Hiragino Sans","Yu Gothic UI",serif; }
+  a { color:inherit; text-decoration:none; }
+
+  /* Hero */
+  .hero { position:relative; background:var(--green); color:#fff; text-align:center; padding:64px 20px 72px; overflow:hidden; }
+  .hero::before { content:""; position:absolute; left:0; right:0; bottom:26px; height:6px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 26px,transparent 26px 36px); opacity:.8; }
+  .hero::after { content:""; position:absolute; left:0; right:0; bottom:14px; height:3px; background:var(--gold); opacity:.8; }
+  .hero small { display:block; letter-spacing:.35em; font-size:12px; color:var(--gold); margin-bottom:10px; }
+  .hero h1 { margin:0; font-size:clamp(28px,6vw,46px); letter-spacing:.12em; }
+  .hero p { margin:14px 0 0; opacity:.9; }
+
+  main { max-width:880px; margin:26px auto 0; padding:0 18px 60px; position:relative; z-index:1; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:26px 26px 22px;
+    margin-bottom:22px; box-shadow:0 6px 20px rgba(60,40,20,.07); }
+  .card h2 { margin:0 0 16px; font-size:19px; color:var(--green); display:flex; align-items:center; gap:10px; }
+  .card h2::before { content:""; width:6px; height:22px; background:var(--gold); border-radius:3px; }
+
+  /* Schedule */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+  .item { border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff; }
+  .item h3 { margin:0 0 8px; font-size:15px; }
+  .item .row { display:flex; justify-content:space-between; gap:10px; font-size:14px; padding:5px 0; border-top:1px dashed var(--line); }
+  .item .row:first-of-type { border-top:none; }
+  .item .row span:first-child { color:var(--sub); }
+  .item .row b { font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; background:var(--red); color:#fff; font-size:11px; padding:1px 9px; border-radius:99px; margin-left:6px; vertical-align:middle; }
+  .note { margin:14px 0 0; font-size:13px; color:var(--sub); }
+
+  /* Access */
+  .addr { font-size:16px; }
+  .addr .zip { color:var(--sub); font-size:14px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:99px; font-size:14px;
+    background:var(--green); color:#fff; transition:transform .15s, box-shadow .15s; font-family:inherit; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(31,77,58,.28); }
+  .btn.ghost { background:transparent; color:var(--green); border:1.5px solid var(--green); }
+
+  /* Links */
+  .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .link { display:flex; align-items:center; gap:14px; padding:14px 16px; background:#fff; border:1px solid var(--line);
+    border-radius:12px; transition:transform .15s, border-color .15s, box-shadow .15s; }
+  .link:hover { transform:translateY(-2px); border-color:var(--gold); box-shadow:0 6px 14px rgba(60,40,20,.1); }
+  .ico { flex:none; width:42px; height:42px; border-radius:10px; display:grid; place-items:center; color:#fff; font-weight:700; font-family:"Segoe UI",sans-serif; }
+  .ico.hp { background:var(--green); } .ico.ig { background:linear-gradient(45deg,#f9a03c,#e1306c,#7b3fd6); } .ico.x { background:#111; } .ico.mini { background:var(--gold); }
+  .link b { display:block; font-size:15px; }
+  .link span { font-size:12px; color:var(--sub); word-break:break-all; font-family:"Segoe UI",sans-serif; }
+
+  .follow { text-align:center; color:var(--green); font-size:15px; margin:6px 0 24px; }
+  footer { text-align:center; color:var(--sub); font-size:12px; padding-bottom:30px; }
+
+  /* Mobile */
+  html { -webkit-text-size-adjust:100%; }
+  a { -webkit-tap-highlight-color:transparent; }
+  @media (max-width:600px) {
+    body { font-size:15px; }
+    .hero { padding:44px 16px 56px; padding-top:calc(44px + env(safe-area-inset-top)); }
+    .hero small { font-size:10px; letter-spacing:.25em; }
+    .hero h1 { font-size:27px; letter-spacing:.06em; }
+    .hero p { font-size:13px; }
+    main { margin-top:20px; padding:0 12px calc(40px + env(safe-area-inset-bottom)); }
+    .card { padding:20px 16px 16px; border-radius:12px; margin-bottom:16px; }
+    .card h2 { font-size:17px; margin-bottom:12px; }
+    .grid, .links { grid-template-columns:1fr; gap:10px; }
+    .item { padding:14px; }
+    .item .row { font-size:14px; align-items:flex-start; }
+    .item .row span:first-child { flex:1; }
+    .item .row b { white-space:nowrap; }
+    .addr { font-size:15px; }
+    .btns { flex-direction:column; }
+    .btn { justify-content:center; width:100%; min-height:48px; font-size:15px; }
+    .link { padding:14px; min-height:64px; }
+    .link span { font-size:11.5px; }
+    .note { font-size:12.5px; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17130f; --paper:#221d18; --ink:#f0e8dc; --sub:#a89b8c; --line:#3a3128; --green:#7fc6a0; }
+    .item,.link { background:#1c1814; } .hero { background:#143326; }
+    .btn { color:#10261b; } .btn.ghost { color:var(--green); }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <small>KISYA CLUB · NOGATA</small>
+  <h1>汽車倶楽部のご案内</h1>
+  <p>♪ SNSのフォロー宜しくお願いします ♪</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>営業案内</h2>
+    <div class="grid">
+      <div class="item">
+        <h3>九州レイルウェイショップ</h3>
+        <div class="row"><span>営業日</span><b>土曜日・日曜日</b></div>
+        <div class="row"><span>営業時間</span><b>13:00 ～ 19:00</b></div>
+        <div class="row"><span>毎月第一日曜日のみ<span class="badge">特別</span></span><b>10:00 ～ 19:00</b></div>
+      </div>
+      <div class="item">
+        <h3>♪ ミニ鉄運行日</h3>
+        <div class="row"><span>毎月</span><b>第一日曜日</b></div>
+        <div class="row"><span>運行時間</span><b>10:00 ～ 16:30</b></div>
+      </div>
+      <div class="item">
+        <h3>♪ ジオラマ館営業日</h3>
+        <div class="row"><span>毎月</span><b>第一日曜日</b></div>
+        <div class="row"><span>営業時間</span><b>10:00 ～ 16:30</b></div>
+      </div>
+    </div>
+    <p class="note">※ 毎月第一日曜日は、ショップ・ミニ鉄・ジオラマ館がそろって楽しめます。</p>
+  </section>
+
+  <section class="card">
+    <h2>アクセス</h2>
+    <div class="addr">
+      <div class="zip">〒822-0002</div>
+      福岡県直方市頓野550-1
+    </div>
+    <div class="btns">
+      <a class="btn" href="https://maps.app.goo.gl/g9nW6LAovdCejKcp6" target="_blank" rel="noopener noreferrer">📍 Googleマップで見る</a>
+      <a class="btn ghost" href="tel:0949269600">📞 0949-26-9600</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>公式サイト・SNS</h2>
+    <div class="links">
+      <a class="link" href="https://kisyaclub.jp" target="_blank" rel="noopener noreferrer">
+        <div class="ico hp">HP</div><div><b>公式ホームページ</b><span>kisyaclub.jp</span></div></a>
+      <a class="link" href="https://www.instagram.com/kisya_club/" target="_blank" rel="noopener noreferrer">
+        <div class="ico ig">IG</div><div><b>公式 Instagram</b><span>@kisya_club</span></div></a>
+      <a class="link" href="https://x.com/NogataKisyaclub" target="_blank" rel="noopener noreferrer">
+        <div class="ico x">X</div><div><b>公式 X</b><span>@NogataKisyaclub</span></div></a>
+      <a class="link" href="https://www.instagram.com/kishakurabu.minitetu/" target="_blank" rel="noopener noreferrer">
+        <div class="ico mini">鉄</div><div><b>ミニ鉄道部 Instagram</b><span>@kishakurabu.minitetu</span></div></a>
+    </div>
+  </section>
+
+  <p class="follow">🚂 SNSのフォロー、よろしくお願いします！</p>
+</main>
+<footer>© 汽車倶楽部</footer>
+</body>
+</html>
